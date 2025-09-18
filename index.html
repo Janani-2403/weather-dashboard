@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="shortcut icon" href="../weatherlogo-removebg-preview.png" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <!-- Background decorative image -->
+  <div class="bg-image"></div>
+
+  <div class="container">
+    <h1>Weather Dashboard</h1>
+
+    <!-- Search Section -->
+    <div class="search-box">
+      <input type="text" id="city-input" placeholder="Enter city name">
+      <button id="search-btn">Search</button>
+    </div>
+
+    <!-- Unit Toggle -->
+    <div class="unit-toggle">
+      <button id="celsius-btn">°C</button>
+      <button id="fahrenheit-btn">°F</button>
+    </div>
+
+    <!-- Current Weather Section -->
+    <div id="current-weather" class="weather-box">
+      <h2>Current Weather</h2>
+      <div id="weather-details">
+        <img src="https://cdn-icons-png.flaticon.com/512/1163/1163661.png" 
+             alt="Weather illustration" 
+             style="max-width:150px; display:block; margin:auto; opacity:0.6;">
+        <p style="text-align:center; margin-top:10px;">Enter a city to see weather</p>
+      </div>
+    </div>
+
+    <!-- Forecast Section -->
+    <div id="forecast" class="weather-box">
+      <h2>5-Day Forecast</h2>
+      <div id="forecast-cards" class="forecast-container"></div>
+    </div>
+
+    <!-- Recent Searches -->
+    <div id="recent-searches" class="weather-box">
+      <h2>Recent Searches</h2>
+      <div id="recent-list"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

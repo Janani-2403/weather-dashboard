@@ -1,0 +1,306 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #2193b0, #6dd5ed);
+  background-size: 400% 400%;
+  animation: gradientBG 12s ease infinite;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 30px 15px;
+  color: #333;
+  position: relative;
+  overflow-x: hidden;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Background illustration */
+.bg-image {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('https://cdn-icons-png.flaticon.com/512/1163/1163624.png') no-repeat center;
+  background-size: 180px;
+  opacity: 0.1;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 18px;
+  max-width: 900px;
+  width: 100%;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  animation: fadeIn 0.8s ease-in-out;
+  position: relative;
+  z-index: 1;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #1565c0;
+  font-size: 2rem;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+}
+
+/* Search Box */
+.search-box {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+  gap: 10px;
+}
+
+.search-box input {
+  padding: 12px;
+  width: 70%;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: all 0.3s;
+}
+
+.search-box input:focus {
+  border-color: #2196f3;
+  box-shadow: 0 0 5px rgba(33,150,243,0.4);
+}
+
+.search-box button {
+  padding: 12px 18px;
+  border: none;
+  background: #2196f3;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.search-box button:hover {
+  background: #1769aa;
+  transform: scale(1.05);
+}
+
+/* Ripple effect for button */
+.search-box button:active::after {
+  content: "";
+  position: absolute;
+  width: 120%;
+  height: 120%;
+  top: -10%;
+  left: -10%;
+  background: rgba(255,255,255,0.5);
+  border-radius: 50%;
+  animation: ripple 0.5s linear;
+}
+
+@keyframes ripple {
+  from { transform: scale(0); opacity: 1; }
+  to { transform: scale(2); opacity: 0; }
+}
+
+/* Unit Toggle */
+.unit-toggle {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.unit-toggle button {
+  padding: 8px 14px;
+  margin: 0 5px;
+  border: 1px solid #2196f3;
+  background: #fff;
+  color: #2196f3;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.unit-toggle button:hover {
+  background: #2196f3;
+  color: #fff;
+}
+
+/* Current Weather Section */
+#current-weather {
+  background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+  border-left: 6px solid #1565c0;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+#current-weather h2 {
+  color: #0d47a1;
+  font-size: 1.4rem;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#current-weather h2::before {
+  content: "\f0c2"; /* cloud icon */
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  color: #1565c0;
+}
+
+/* Weather Box */
+.weather-box {
+  background: #f9f9f9;
+  padding: 20px;
+  margin-top: 18px;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  transition: 0.3s;
+}
+
+.weather-box:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+.weather-box h2 {
+  margin-bottom: 12px;
+  color: #1565c0;
+}
+
+#weather-details img {
+  animation: floatIcon 3s ease-in-out infinite;
+}
+
+@keyframes floatIcon {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+#weather-details {
+  margin-top: 10px;
+  font-size: 16px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* Forecast Section */
+#forecast {
+  background: linear-gradient(135deg, #bbdefb, #90caf9);
+  border-left: 6px solid #1976d2;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+  animation: fadeIn 0.9s ease-in-out;
+}
+
+#forecast h2 {
+  color: #0d47a1;
+  font-size: 1.4rem;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#forecast h2::before {
+  content: "\f073"; /* calendar icon */
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  color: #1565c0;
+}
+
+/* Forecast */
+.forecast-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.forecast-card {
+  flex: 1;
+  min-width: 130px;
+  background: linear-gradient(135deg, #64b5f6, #42a5f5);
+  color: white;
+  padding: 15px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  transition: 0.3s;
+  animation: fadeUp 0.6s ease forwards;
+  opacity: 0;
+}
+
+.forecast-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+
+.forecast-card p {
+  margin: 6px 0;
+}
+
+.forecast-card img {
+  width: 50px;
+  height: 50px;
+  margin: 8px 0;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Recent Searches */
+#recent-list button {
+  margin: 5px;
+  padding: 7px 12px;
+  border: none;
+  background: #42a5f5;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#recent-list button:hover {
+  background: #1565c0;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 650px) {
+  .search-box {
+    flex-direction: column;
+  }
+
+  .search-box input {
+    width: 100%;
+  }
+
+  .forecast-container {
+    flex-direction: column;
+  }
+}
